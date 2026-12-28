@@ -1,0 +1,29 @@
+name: Node Unit Tests
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: ["ubuntu-latest", "windows-latest"]
+        node: ["22", "24", "26"]
+        include:
+          # - os: "macos-latest"
+          - os: "macos-26-intel"
+            node: "26"
+    name: Node.js ${{ matrix.node }} on ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          # Do *not* use cache (see: tanstack cache poisoning vuln)
+          package-manager-cache: false
+      - run: npm install
+      - run: npm test

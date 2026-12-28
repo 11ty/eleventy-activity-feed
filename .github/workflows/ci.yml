@@ -25,5 +25,5 @@ jobs:
           node-version: ${{ matrix.node }}
           # Do *not* use cache (see: tanstack cache poisoning vuln)
           package-manager-cache: false
-      - run: npm install
+      - run: npm ci
       - run: npm test

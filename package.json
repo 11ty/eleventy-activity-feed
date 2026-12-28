@@ -1,9 +1,12 @@
 {
   "name": "@11ty/eleventy-activity-feed",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Create one centralized RSS feed for all of the content you create across the web (aggregates from RSS, Atom, Mastodon, YouTube)",
   "main": "ActivityFeed.js",
   "type": "module",
+  "files": [
+    "ActivityFeed.js"
+  ],
   "engines": {
     "node": ">=22.15"
   },
@@ -15,6 +18,10 @@
     "type": "git",
     "url": "git+https://github.com/11ty/eleventy-activity-feed.git"
   },
+  "keywords": [
+    "eleventy",
+    "eleventy-utility"
+  ],
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -26,11 +33,7 @@
   "bugs": {
     "url": "https://github.com/11ty/eleventy-activity-feed/issues"
   },
-  "author": {
-    "name": "Zach Leatherman",
-    "email": "zachleatherman@gmail.com",
-    "url": "https://zachleat.com/"
-  },
+  "author": "Zach Leatherman (https://zachleat.com/)",
   "homepage": "https://github.com/11ty/eleventy-activity-feed#readme",
   "dependencies": {
     "@11ty/eleventy-plugin-rss": "^4.0.1",

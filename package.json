@@ -4,6 +4,9 @@
   "description": "Create one centralized RSS feed for all of the content you create across the web (aggregates from RSS, Atom, Mastodon, YouTube)",
   "main": "ActivityFeed.js",
   "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
   "scripts": {
     "test": "node --test",
     "sample": "node sample.js"
@@ -31,6 +34,6 @@
   "homepage": "https://github.com/11ty/eleventy-activity-feed#readme",
   "dependencies": {
     "@11ty/eleventy-plugin-rss": "^4.0.1",
-    "@11ty/import": "^1.0.8"
+    "@11ty/import": "^3.0.0"
   }
 }

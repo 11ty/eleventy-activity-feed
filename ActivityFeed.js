@@ -53,7 +53,7 @@ class ActivityFeed {
 			<link>${entry.url}</link>
 			<description><![CDATA[${entry.content || ""}]]></description>
 			<pubDate>${pluginRss.dateToRfc822(entry.date)}</pubDate>
-${entry.authors.map(author => `			<dc:creator>${author.name}</dc:creator>\n`)}
+${entry.authors.map(author => `			<dc:creator>${author.name}</dc:creator>\n`).join("")}
 			<guid>${entry.url}</guid>
 		</item>`;
 		}).join("\n")}

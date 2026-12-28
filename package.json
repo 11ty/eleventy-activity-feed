@@ -5,6 +5,7 @@
   "main": "ActivityFeed.js",
   "type": "module",
   "scripts": {
+    "test": "node --test",
     "sample": "node sample.js"
   },
   "repository": {
@@ -29,7 +30,7 @@
   },
   "homepage": "https://github.com/11ty/eleventy-activity-feed#readme",
   "dependencies": {
-    "@11ty/eleventy-plugin-rss": "^2.0.2",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "@11ty/import": "^1.0.8"
   }
 }

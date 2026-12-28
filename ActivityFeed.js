@@ -24,6 +24,8 @@ class ActivityFeed {
 		this.importer.addSource(type, {
 			url: identifier,
 			label,
+			// Not used in the feed, avoids extra requests for each entry
+			comments: false,
 		});
 	}
 

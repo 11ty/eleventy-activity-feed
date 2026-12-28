@@ -102,6 +102,15 @@ test("a string url is used for both the home and feed links", async () => {
 	assert.ok(!xml.includes("<item>"));
 });
 
+test("addSource does not request comments", () => {
+	let feed = new ActivityFeed();
+	feed.addSource("youtubeUser", "YouTube", "UCskGTioqrMBcw8pd14_334A");
+	feed.addSource("bluesky", "Bluesky", "example.com");
+	feed.addSource("jsonfeed", "JSON Feed", "https://example.com/feed.json");
+
+	assert.deepEqual(feed.importer.getSources().map(source => Boolean(source.shouldIncludeComments())), [false, false, false]);
+});
+
 test("addSource throws on an unknown type", () => {
 	assert.throws(() => new ActivityFeed().addSource("unknown", "Label", BLOG_URL), /not a supported type/);
 });
